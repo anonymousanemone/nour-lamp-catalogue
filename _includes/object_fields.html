@@ -1,0 +1,17 @@
+{% assign fields = include.fields | split: "|" %}
+{% capture field_rows %}
+  {% for field in fields %}
+    {% assign field_value = include.record[field] | strip %}
+    {% if field_value != empty %}
+      <dt class="col-sm-5">{{ field | escape }}</dt>
+      <dd class="col-sm-7">{{ field_value | escape | newline_to_br }}</dd>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign field_rows = field_rows | strip %}
+{% if field_rows != empty %}
+  <section class="mb-4">
+    <h2 class="h5">{{ include.heading | escape }}</h2>
+    <dl class="row mb-0">{{ field_rows }}</dl>
+  </section>
+{% endif %}

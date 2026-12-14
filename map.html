@@ -1,0 +1,46 @@
+---
+layout: catalog
+title: Object locations
+description: Explore fictional object locations on the sample map.
+leaflet: true
+sidebar_include: map_sidebar.html
+---
+
+<div id="object-map" role="region" aria-label="Map of sample object locations" hidden></div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const points = [];
+    for (const row of document.querySelectorAll('[data-latitude][data-longitude]')) {
+      const { latitude, longitude } = row.dataset;
+      if (!latitude || !longitude) continue;
+
+      const lat = Number(latitude);
+      const lon = Number(longitude);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) continue;
+
+      points.push({ coordinates: [lat, lon], details: row.querySelector('.location-details') });
+    }
+
+    const status = document.querySelector('#map-status');
+    if (!points.length || !window.L) {
+      status.textContent = points.length ? 'Interactive map unavailable.' : 'No locations have coordinates.';
+      status.hidden = false;
+      return;
+    }
+
+    const mapElement = document.querySelector('#object-map');
+    mapElement.hidden = false;
+    const map = L.map(mapElement, { scrollWheelZoom: false });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    for (const { coordinates, details } of points) {
+      const name = details.querySelector('strong').textContent;
+      L.marker(coordinates, { title: name, alt: name }).addTo(map).bindPopup(details.cloneNode(true));
+    }
+    map.fitBounds(points.map(({ coordinates }) => coordinates), { padding: [24, 24], maxZoom: 12 });
+  });
+</script>

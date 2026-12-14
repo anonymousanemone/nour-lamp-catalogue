@@ -1,0 +1,71 @@
+<p><a href="{{ '/' | relative_url }}">Back to gallery</a></p>
+<form id="catalog-search" class="pb-3" role="search">
+  <div class="mb-3">
+    <label class="form-label" for="search-query">Search all fields</label>
+    <input class="form-control" id="search-query" type="search">
+  </div>
+
+  <fieldset class="mb-3">
+    <legend class="h6">Filters</legend>
+    <label class="visually-hidden" for="filter-match">Combine filters</label>
+    <select class="form-select form-select-sm mb-2" id="filter-match">
+      <option value="all">Match all filters</option>
+      <option value="any">Match any filter</option>
+    </select>
+    <div id="filter-rules"></div>
+    <button class="btn btn-sm btn-outline-secondary" id="add-filter" type="button">Add filter</button>
+  </fieldset>
+
+  <fieldset class="mb-3">
+    <legend class="h6">Sort order</legend>
+    <div id="sort-rules"></div>
+    <button class="btn btn-sm btn-outline-secondary" id="add-sort" type="button">Add sort field</button>
+  </fieldset>
+
+  <button class="btn btn-sm btn-outline-secondary" id="reset-search" type="button">Reset</button>
+  <button class="btn btn-sm btn-primary d-lg-none" type="submit">Show results</button>
+</form>
+
+<template id="filter-template">
+  <div class="border rounded bg-body p-2 mb-2" data-filter>
+    <label class="d-block mb-2">
+      <span class="small">Field</span>
+      <select class="form-select form-select-sm" name="field"></select>
+    </label>
+    <label class="d-block mb-2">
+      <span class="small">Condition</span>
+      <select class="form-select form-select-sm" name="operator"></select>
+    </label>
+    <label class="w-100 mb-2">
+      <span class="small" data-value-label>Value</span>
+      <input class="form-control form-control-sm" name="value">
+    </label>
+    <datalist></datalist>
+    <label class="w-100 mb-2" hidden>
+      <span class="small">Upper value</span>
+      <input class="form-control form-control-sm" name="upper" type="number" step="any">
+    </label>
+    <button class="btn btn-sm btn-outline-secondary d-block" type="button" data-remove="filter">Remove filter</button>
+  </div>
+</template>
+
+<template id="sort-template">
+  <div class="border rounded bg-body p-2 mb-2" data-sort>
+    <label class="d-block mb-2">
+      <span class="small">Field</span>
+      <select class="form-select form-select-sm" name="field"></select>
+    </label>
+    <label class="d-block mb-2">
+      <span class="small">Direction</span>
+      <select class="form-select form-select-sm" name="direction">
+        <option value="asc">Ascending</option>
+        <option value="desc">Descending</option>
+      </select>
+    </label>
+    <div class="d-flex flex-wrap gap-1">
+      <button class="btn btn-sm btn-outline-secondary" type="button" data-move="-1" aria-label="Move sort field up">↑</button>
+      <button class="btn btn-sm btn-outline-secondary" type="button" data-move="1" aria-label="Move sort field down">↓</button>
+      <button class="btn btn-sm btn-outline-secondary" type="button" data-remove="sort">Remove</button>
+    </div>
+  </div>
+</template>

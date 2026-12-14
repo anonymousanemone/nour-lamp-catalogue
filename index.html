@@ -1,0 +1,29 @@
+---
+layout: catalog
+title: Title
+gallery_search: true
+---
+
+<div class="gallery-items" id="gallery-items">
+  {% assign object_pages = site.pages | where: "layout", "object" %}
+  {% include catalog_cards.html pages=object_pages %}
+</div>
+<p id="gallery-empty" class="text-body-secondary" role="status" hidden>No matching items.</p>
+
+<script>
+  const gallerySearch = document.querySelector('#gallery-search');
+  const galleryItems = document.querySelectorAll('#gallery-items figure');
+  const galleryEmpty = document.querySelector('#gallery-empty');
+  gallerySearch.addEventListener('input', () => {
+    const query = gallerySearch.value.trim().toLowerCase();
+    let hasMatches = false;
+
+    for (const item of galleryItems) {
+      const caption = item.querySelector('figcaption').textContent.toLowerCase();
+      item.hidden = !caption.includes(query);
+      hasMatches ||= !item.hidden;
+    }
+
+    galleryEmpty.hidden = hasMatches;
+  });
+</script>

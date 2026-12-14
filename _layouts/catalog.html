@@ -1,0 +1,42 @@
+---
+layout: default
+---
+
+<div class="container-fluid">
+  <div class="row{% if page.leaflet %} catalog-map{% endif %}">
+    <aside class="catalog-sidebar col-lg-3 sticky-top align-self-start bg-body-tertiary px-0">
+      <div class="d-flex align-items-center justify-content-between p-3 p-lg-4 pb-lg-2">
+        <h1 class="h2 mb-0">{{ page.title | escape }}</h1>
+        <button class="btn btn-outline-secondary d-lg-none sidebar-toggle collapsed"
+                type="button" data-bs-toggle="collapse" data-bs-target="#catalog-info"
+                aria-expanded="false" aria-controls="catalog-info" aria-label="Catalog information">
+          <span aria-hidden="true">▾</span>
+        </button>
+      </div>
+
+      <div class="sidebar-panel collapse d-lg-block bg-body-tertiary" id="catalog-info">
+        <div class="px-3 px-lg-4">
+          {% if page.sidebar_include %}
+          {% include {{ page.sidebar_include }} %}
+          {% else %}
+          <p class="text-body-secondary">Info</p>
+          {% if page.gallery_search %}
+          <p><a href="{{ '/map.html' | relative_url }}">View map</a></p>
+          <p><a href="{{ '/search.html' | relative_url }}">Advanced search</a></p>
+          <div class="mb-4" role="search">
+            <label class="visually-hidden" for="gallery-search">Search gallery</label>
+            <input class="form-control" id="gallery-search" type="search" placeholder="Search gallery" aria-controls="gallery-items">
+          </div>
+          {% endif %}
+          <h2 class="h6">About</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          {% endif %}
+        </div>
+      </div>
+    </aside>
+
+    <main class="col-lg-9 {% if page.leaflet %}p-0{% else %}p-3 p-lg-4{% endif %}">
+      {{ content }}
+    </main>
+  </div>
+</div>

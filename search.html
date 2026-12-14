@@ -1,0 +1,22 @@
+---
+layout: catalog
+title: Search catalog
+description: Search, filter, and sort the object catalog.
+sidebar_include: search_sidebar.html
+---
+
+{% assign object_pages = site.pages | where: "layout", "object" %}
+<p id="search-count" class="small text-body-secondary" role="status">{{ object_pages.size }} objects</p>
+<div class="gallery-items" id="search-results" aria-label="Search results">
+  {% include catalog_cards.html pages=object_pages %}
+</div>
+<noscript><p>Enable JavaScript to search and filter the catalog.</p></noscript>
+
+<script id="search-data" type="application/json">
+  [
+    {% for object_page in object_pages %}
+      {{ object_page.object_record | jsonify | replace: '<', '\u003c' }}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+</script>
+<script type="module" src="{{ '/assets/js/catalog-search.js' | relative_url }}"></script>

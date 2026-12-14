@@ -1,0 +1,14 @@
+{% for object_page in include.pages %}
+  {% assign item = object_page.object_record %}
+  {% assign location = item["Findspot"] | default: item["Current Location"] %}
+  <figure class="mb-4">
+    <img class="d-block w-100 object-fit-cover" src="{{ object_page.primary_image.Path | default: site.placeholder_image | relative_url }}"
+         style="aspect-ratio: {% cycle '3 / 2', '5 / 4', '16 / 9' %}" alt="">
+    <figcaption class="mt-2">
+      <a class="d-block fw-semibold link-body-emphasis" href="{{ object_page.url | relative_url }}">{{ object_page.title | escape }}</a>
+      <span class="small text-body-secondary">
+        {{ item["Period (if known)"] | default: "Period unknown" | escape }}{% if location != blank %} · {{ location | escape }}{% endif %}
+      </span>
+    </figcaption>
+  </figure>
+{% endfor %}

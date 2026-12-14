@@ -1,0 +1,23 @@
+<p><a href="{{ '/' | relative_url }}">Back to gallery</a></p>
+<p class="text-body-secondary">The map uses fictional coordinates for this prototype.</p>
+<p id="map-status" role="status" hidden></p>
+<ul class="list-group list-group-flush mb-3" aria-label="Sample locations">
+  {% assign object_pages = site.pages | where: "layout", "object" %}
+  {% for location in site.data.object_locations %}
+    {% assign object_id = location["Object ID"] %}
+    {% assign object_page = object_pages | where_exp: "object", "object.object_record['Object ID'] == object_id" | first %}
+    {% assign latitude = location.Latitude | strip %}
+    {% assign longitude = location.Longitude | strip %}
+    <li class="list-group-item bg-transparent" data-latitude="{{ latitude | escape }}" data-longitude="{{ longitude | escape }}">
+      <div class="location-details">
+        <strong>{{ location.Name | escape }}</strong>
+        {% if latitude != empty and longitude != empty %}
+        <span class="text-body-secondary"> · {{ latitude | escape }}, {{ longitude | escape }}</span>
+        {% endif %}
+        {% if object_page %}
+        <a class="d-block" href="{{ object_page.url | relative_url }}">{{ object_page.title | escape }}</a>
+        {% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ul>

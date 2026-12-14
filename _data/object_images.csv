@@ -1,0 +1,13 @@
+Object ID,Path,Alt,Primary
+sample-001,/assets/images/placeholder.png,Gray placeholder for the primary view,true
+sample-001,/assets/images/placeholder-side.png,Gray placeholder for the side view,false
+sample-001,/assets/images/placeholder-base.png,Gray placeholder for the base view,false
+j13472,/assets/images/placeholder.png,,true
+j13472,/assets/images/placeholder-side.png,,false
+j13472,/assets/images/placeholder-base.png,,false
+j2061,/assets/images/placeholder.png,,true
+j2061,/assets/images/placeholder-side.png,,false
+j2061,/assets/images/placeholder-base.png,,false
+j12722,/assets/images/placeholder.png,,true
+j12722,/assets/images/placeholder-side.png,,false
+j12722,/assets/images/placeholder-base.png,,false

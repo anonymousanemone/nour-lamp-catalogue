@@ -1,0 +1,56 @@
+.gallery-items figure {
+  break-inside: avoid;
+}
+
+.catalog-map {
+  height: 100dvh;
+}
+
+.catalog-map main {
+  display: flex;
+}
+
+#object-map {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebar-toggle span {
+  display: inline-block;
+}
+
+.sidebar-toggle[aria-expanded="true"] span {
+  transform: rotate(180deg);
+}
+
+@media (min-width: 992px) {
+  .catalog-sidebar {
+    height: 100dvh;
+    overflow-y: auto;
+  }
+
+  .gallery-items {
+    columns: 3;
+    column-gap: 1.5rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .catalog-map {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .sidebar-panel {
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 75dvh;
+    mask-image: linear-gradient(#000 calc(100% - 3rem), transparent);
+  }
+
+  .sidebar-panel.show {
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding-bottom: 3rem;
+  }
+}
